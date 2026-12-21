@@ -24,3 +24,6 @@ developer_key
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Files parked for the user to delete (old key file etc.)
+_to_delete/

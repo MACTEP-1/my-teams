@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup guide - My Teams</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.2em; margin-top: 1.8em; }
+  li { margin-bottom: 0.4em; }
+  code, .ui { background: #f2f2f2; border-radius: 4px; padding: 1px 5px; font-size: 0.95em; }
+  .note { background: #f6f8fa; border-left: 4px solid #c33; padding: 10px 14px; margin: 1.2em 0; }
+  footer { margin-top: 3em; font-size: 0.85em; color: #666; }
+  .steps { background: #fff7d6; border: 2px solid #f2b233; border-radius: 10px; padding: 6px 18px; margin: 1.2em 0; }
+  .btn { display: inline-block; background: #176b38; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>My Teams setup guide</h1>
+<p>My Teams shows the scores and next fixtures of up to three football clubs on your Garmin watch. Setup takes about five minutes, and it's free.</p>
+<div class="steps">
+<p><strong>My Teams shows nothing until you do these three things:</strong></p>
+<ol>
+  <li><strong>Get your free key</strong> from football-data.org, the service the scores come from. It arrives by email.</li>
+  <li><strong>Paste the key and pick your teams</strong> in the app's settings on your phone.</li>
+  <li><strong>Open My Teams once</strong> on your watch.</li>
+</ol>
+<p><a class="btn" href="https://www.football-data.org/client/register">Get your free key</a></p>
+</div>
+
+<h2>1. Get your free football-data.org key</h2>
+<ol>
+  <li>On your phone or computer, go to <a href="https://www.football-data.org/client/register">football-data.org/client/register</a>.</li>
+  <li>Fill in the short form, accept the terms, and create the account. The <strong>Free</strong> plan costs nothing and needs no payment card.</li>
+  <li>football-data.org emails you your key. They call it an <em>API token</em>: a long string of letters and numbers. Check your spam folder too.</li>
+</ol>
+<p>Lost it? On their <a href="https://www.football-data.org/client/login">sign-in page</a>, use <span class="ui">Forgot your token? Resend it.</span></p>
+
+<h2>2. Enter the key and pick your teams</h2>
+<p>Your watch needs to be connected to your phone. In the <strong>Connect IQ Store</strong> app:</p>
+<ol>
+  <li>Select <span class="ui">Device</span>, then <span class="ui">My Device Apps</span>.</li>
+  <li>Select <strong>My Teams</strong>, then <span class="ui">Settings</span>.</li>
+  <li>Paste your key under <span class="ui">STEP 1</span>. Copy and paste it rather than typing it.</li>
+  <li>Pick your club under <span class="ui">STEP 2</span>. The list has every club in Serie A, the Premier League, La Liga, the Bundesliga and Ligue 1.</li>
+  <li>Optional: pick two more under <span class="ui">Team 2</span> and <span class="ui">Team 3</span>.</li>
+  <li>Select <span class="ui">Save</span>.</li>
+</ol>
+<p>These steps follow <a href="https://support.garmin.com/en-US/?faq=TMj0wxIdjh382mBFh5rG46">Garmin's own instructions</a> for changing app settings.</p>
+
+<h2>3. Add the glance and open the app once</h2>
+<p>Add My Teams to your watch's glances, then open it once. That loads your fixtures and starts the score updates. After that it updates by itself.</p>
+
+<h2>What you'll see</h2>
+<ul>
+  <li><strong>Glance:</strong> the most important match. A live score is green. Otherwise it shows a recent result, a match about to start, or your next fixture.</li>
+  <li><strong>Full view</strong> (tap the glance): for each club, the live score or last result, and the next fixture. It updates every time you open it. Tap to update again.</li>
+  <li><strong>About</strong> (swipe up in the full view): the app version and data credit.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+  <li><strong>Scores trail the real match by a few minutes.</strong> The watch checks one club every 5 minutes, the most often Garmin allows, and the free plan delays scores slightly. Clubs that are playing are checked first.</li>
+  <li><strong>Competitions:</strong> league matches and the Champions League. The free plan does <em>not</em> include the Europa League, the Conference League or domestic cups (such as the FA Cup, Coppa Italia or Copa del Rey).</li>
+  <li><strong>Your phone must be nearby</strong> with Bluetooth on and Garmin Connect running.</li>
+  <li><strong>Next fixture in the glance</strong> is refreshed when you open the full view, so open it now and then.</li>
+  <li><strong>Club not in the list?</strong> Choose <span class="ui">Other</span> under Team 1 and enter its football-data.org team ID under <span class="ui">Team 1 ID</span>.</li>
+</ul>
+
+<h2>Not working?</h2>
+<ul>
+  <li><strong>"Check your key":</strong> paste the key again.</li>
+  <li><strong>"Check key and teams":</strong> the key isn't accepted, or the club isn't covered by the free plan.</li>
+  <li><strong>"Phone not connected":</strong> make sure your watch shows as connected in Garmin Connect.</li>
+  <li><strong>"Wait a minute, retry":</strong> the free plan allows 10 checks a minute.</li>
+  <li><strong>Scores look old?</strong> Open the app once, for example after restarting the watch.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>Your key and team choices stay in your watch and Garmin's phone apps, and are only sent to football-data.org to get scores. See the <a href="privacy.html">privacy policy</a>.</p>
+<footer>Football data provided by the Football-Data.org API. My Teams is an independent app, not affiliated with or endorsed by any club, league, Garmin or football-data.org.</footer>
+</body>
+</html>

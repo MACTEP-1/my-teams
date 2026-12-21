@@ -34,7 +34,10 @@ class MyTeamsGlanceView extends WatchUi.GlanceView {
         dc.drawText(0, h * 0.25, Graphics.FONT_XTINY, "MY TEAMS", Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
         var now = Time.now().value();
-        var line = ScoreLogic.scoreLine(now, false);
+        var line = null as Lang.Array or Null;
+        if (TeamSettings.ready()) {
+            line = ScoreLogic.scoreLine(now, false);
+        }
         var text;
         var color = Graphics.COLOR_WHITE;
         if (line != null) {
@@ -43,7 +46,7 @@ class MyTeamsGlanceView extends WatchUi.GlanceView {
                 color = GREEN;
             }
         } else {
-            text = nextFixtureText(now);
+            text = TeamSettings.ready() ? nextFixtureText(now) : "Setup needed: tap";
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(0, h * 0.68, Graphics.FONT_SMALL, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -56,9 +59,9 @@ class MyTeamsGlanceView extends WatchUi.GlanceView {
             return "Open to load";
         }
         var best = null as Lang.Dictionary or Null;
-        var keys = (fx as Lang.Dictionary).keys();
-        for (var i = 0; i < keys.size(); i += 1) {
-            var team = (fx as Lang.Dictionary)[keys[i] as Lang.Number];
+        var ids = TeamSettings.teamIds();
+        for (var i = 0; i < ids.size(); i += 1) {
+            var team = (fx as Lang.Dictionary)[ids[i]];
             if (team instanceof Lang.Dictionary) {
                 var n = team["next"];
                 if (n instanceof Lang.Dictionary && n["k"] instanceof Lang.Number && (n["k"] as Lang.Number) > now

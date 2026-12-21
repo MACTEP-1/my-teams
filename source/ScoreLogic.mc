@@ -111,7 +111,7 @@ module ScoreLogic {
 
     // The team the next background run should fetch.
     function nextTeam(last as Lang.Number or Null, now as Lang.Number) as Lang.Number {
-        var ids = FollowTeams.IDS;
+        var ids = TeamSettings.teamIds();
         if (ids.size() == 0) {
             return 0;
         }
@@ -134,7 +134,7 @@ module ScoreLogic {
     // turns every 5 seconds when `rotate` is true.
     function scoreLine(now as Lang.Number, rotate as Lang.Boolean) as Lang.Array or Null {
         var list = storedList();
-        var ids = FollowTeams.IDS;
+        var ids = TeamSettings.teamIds();
         var bestRank = 0;
         for (var i = 0; i < list.size(); i += 1) {
             var m = list[i];

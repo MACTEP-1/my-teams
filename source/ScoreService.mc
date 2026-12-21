@@ -31,17 +31,11 @@ class MyTeamsScoreService extends System.ServiceDelegate {
     // ONE request per run (see ScoreLogic.mc for why); finish() stores
     // which team is next in "myTeamsNextTid" after every run.
     function onTemporalEvent() as Void {
-        var token = MyTeamsSecrets.FOOTBALL_DATA_TOKEN;
-        if (token.length() == 0) {
-            System.println("MyTeams: no API token - fill in source/Secrets.mc (My Teams)");
-            Background.exit({ "err" => "nokey" });
+        if (!TeamSettings.ready()) {
+            Background.exit({ "err" => "setup" });
             return;
         }
-        var ids = FollowTeams.IDS;
-        if (ids.size() == 0) {
-            Background.exit({ "err" => "noteams" });
-            return;
-        }
+        var ids = TeamSettings.teamIds();
         var next = Storage.getValue("myTeamsNextTid");
         _teamId = (next instanceof Lang.Number && ids.indexOf(next) >= 0) ? next as Lang.Number : ids[0] as Lang.Number;
         System.println(stamp() + "MyTeams: background run, fetching team " + _teamId.format("%d"));
@@ -57,7 +51,7 @@ class MyTeamsScoreService extends System.ServiceDelegate {
             + "/matches?dateFrom=" + utcDate(from) + "&dateTo=" + utcDate(to);
         Communications.makeWebRequest(url, null, {
             :method => Communications.HTTP_REQUEST_METHOD_GET,
-            :headers => { "X-Auth-Token" => token },
+            :headers => { "X-Auth-Token" => TeamSettings.apiKey() },
             :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
         }, method(:onResponse));
     }

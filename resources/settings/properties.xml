@@ -1,0 +1,10 @@
+<properties>
+    <!-- football-data.org team IDs, 0 = not set. Team1Id 0 = "Other", which
+         uses Team1CustomId instead. FootballDataKey is the user's OWN free
+         key. Read by source/TeamSettings.mc. -->
+    <property id="FootballDataKey" type="string"></property>
+    <property id="Team1Id" type="number">0</property>
+    <property id="Team1CustomId" type="number">0</property>
+    <property id="Team2Id" type="number">0</property>
+    <property id="Team3Id" type="number">0</property>
+</properties>

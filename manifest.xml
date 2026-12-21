@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
   My Teams - a glance + full view showing the scores of up to three
-  football clubs. PERSONAL SIDELOAD for now (not submitted to the Store).
+  football clubs, picked in the phone settings.
 
   type="watch-app": on Connect IQ 4+ watches (the Venu 2 included) widgets
   were folded into device apps, and any device app can provide a glance by

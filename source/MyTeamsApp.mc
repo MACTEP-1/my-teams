@@ -5,12 +5,14 @@ using Toybox.System;
 using Toybox.Time;
 using Toybox.WatchUi;
 
-// Shown nowhere on the watch yet; bump with every sideload anyway.
-const APP_VERSION = "0.1.1";
+// Shown on the About page (swipe up in the full view).
+// 0.1.x = personal sideload with built-in teams and key; 1.0.0 = first Store
+// version, teams and the user's own key come from the phone settings.
+const APP_VERSION = "1.0.0";
 
 //
 // My Teams - a glance plus a full view with the scores of up to three
-// football clubs (FollowTeams.mc). Personal sideload for now.
+// football clubs, chosen in the phone settings (TeamSettings.mc).
 //
 //   Glance (swipe up from the watch face): one line, the most important
 //     match right now - live first, then kicked off, then just finished,
@@ -45,11 +47,24 @@ class MyTeamsApp extends Application.AppBase {
         return [ new MyTeamsGlanceView() ];
     }
 
-    // Every 5 minutes, the shortest Garmin allows.
+    // Every 5 minutes, the shortest Garmin allows - but only once a team
+    // and a key are set.
     function schedule() as Void {
-        if (Toybox has :Background) {
+        if (!(Toybox has :Background)) {
+            return;
+        }
+        if (!TeamSettings.ready()) {
+            Background.deleteTemporalEvent();
+        } else if (Background.getTemporalEventRegisteredTime() == null) {
             Background.registerForTemporalEvent(new Time.Duration(5 * 60));
         }
+    }
+
+    // New teams or key from the phone. The full view notices the change
+    // when it redraws and fetches again.
+    function onSettingsChanged() as Void {
+        schedule();
+        WatchUi.requestUpdate();
     }
 
     function getServiceDelegate() as [ System.ServiceDelegate ] {
