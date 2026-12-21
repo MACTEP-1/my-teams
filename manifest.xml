@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+  My Teams - a glance + full view showing the scores of up to three
+  football clubs. PERSONAL SIDELOAD for now (not submitted to the Store).
+
+  type="watch-app": on Connect IQ 4+ watches (the Venu 2 included) widgets
+  were folded into device apps, and any device app can provide a glance by
+  implementing getGlanceView() - see source/MyTeamsApp.mc.
+-->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="d8e8982b-6922-4aff-882f-cc0be4c4f79b" type="watch-app" name="@Strings.AppName" entry="MyTeamsApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="4.2.0">
+        <iq:products>
+            <iq:product id="venu2"/>
+            <iq:product id="venu2s"/>
+            <iq:product id="epix2"/>
+            <iq:product id="fenix7"/>
+            <iq:product id="fenix7s"/>
+            <iq:product id="fenix7x"/>
+            <iq:product id="fr265"/>
+            <iq:product id="fr265s"/>
+            <iq:product id="fr965"/>
+        </iq:products>
+        <!-- Background: the 5-minute score fetch for the glance.
+             Communications: web requests to football-data.org (through the
+             paired phone). -->
+        <iq:permissions>
+            <iq:uses-permission id="Background"/>
+            <iq:uses-permission id="Communications"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

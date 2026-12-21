@@ -1,0 +1,4 @@
+# My Teams Connect IQ project build file
+project.manifest = manifest.xml
+base.resourcePath = resources
+base.sourcePath = source

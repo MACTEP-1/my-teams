@@ -1,0 +1,26 @@
+# Connect IQ build output
+bin/
+*.prg
+*.iq
+*.debug.xml
+gen/
+mir/
+internal-mir/
+external-mir/
+*-settings.json
+
+# Private API token - see source/Secrets.mc.example
+source/Secrets.mc
+
+# Watch log file copies
+[Mm][Yy][Tt][Ee][Aa][Mm][Ss]*.[Tt][Xx][Tt]
+
+# Signing key - never commit
+developer_key
+*.der
+*.pem
+
+# Editor/OS cruft
+.vscode/
+.DS_Store
+Thumbs.db
