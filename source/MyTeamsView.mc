@@ -2,6 +2,7 @@ using Toybox.Application.Storage;
 using Toybox.Communications;
 using Toybox.Graphics;
 using Toybox.Lang;
+using Toybox.Math;
 using Toybox.System;
 using Toybox.Time;
 using Toybox.Time.Gregorian;
@@ -315,12 +316,14 @@ class MyTeamsView extends WatchUi.View {
         var n = ids.size();
         var small = dc.getFontHeight(Graphics.FONT_XTINY).toFloat();
         var row = 0.4 * (small + dc.getFontHeight(Graphics.FONT_TINY));
+        // Not lower than this: the round edge cuts off a wide last row
+        // (seen on the Forerunner 265 with 0.835).
         var top = h * 0.18;
-        var bottom = h * 0.835;
-        var roomy = n * 2 * row + (n - 1) * small <= bottom - top;
+        var bottom = h * 0.79;
+        var roomy = n * 2 * row + (n - 1) * small * 0.7 <= bottom - top;
         if (!roomy) {
             top = h * 0.10;
-            bottom = h * 0.835;
+            bottom = h * 0.82;
         }
         var gap = 0.0;
         if (n > 1) {
@@ -384,10 +387,31 @@ class MyTeamsView extends WatchUi.View {
         if (next instanceof Lang.Dictionary) {
             var n = next as Lang.Dictionary;
             var k = n["k"] as Lang.Number;
-            line = ScoreLogic.dayText(k) + " " + ScoreLogic.clock(k) + "  " + n["h"] + " v " + n["a"];
+            var match = n["h"] + " v " + n["a"];
+            var when = ScoreLogic.dayText(k) + " " + ScoreLogic.clock(k);
+            var room = roomAt(dc, y + 2 * row);
+            line = when + "  " + match;
+            if (dc.getTextWidthInPixels(line, Graphics.FONT_XTINY) > room) {
+                line = when + " " + match;
+            }
+            if (dc.getTextWidthInPixels(line, Graphics.FONT_XTINY) > room) {
+                line = ScoreLogic.dayText(k) + " " + match; // no kickoff time
+            }
         }
         dc.setColor(LIGHT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, y + 2 * row, Graphics.FONT_XTINY, line, center);
+    }
+
+    // Width of the round screen where a FONT_XTINY row centered on y ends
+    // up, measured at whichever edge of the row is closer to the rim.
+    function roomAt(dc as Graphics.Dc, y as Lang.Float) as Lang.Float {
+        var r = dc.getHeight() / 2.0;
+        var off = y - r;
+        if (off < 0) {
+            off = -off;
+        }
+        off += dc.getFontHeight(Graphics.FONT_XTINY) * 0.35;
+        return (off >= r) ? 0.0 : 2 * Math.sqrt(r * r - off * off).toFloat();
     }
 
     function matchText(m as Lang.Dictionary) as Lang.String {

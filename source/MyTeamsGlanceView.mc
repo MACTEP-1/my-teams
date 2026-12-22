@@ -49,7 +49,20 @@ class MyTeamsGlanceView extends WatchUi.GlanceView {
             text = TeamSettings.ready() ? nextFixtureText(now) : "Setup needed: tap";
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(0, h * 0.68, Graphics.FONT_SMALL, text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(0, h * 0.68, fittingFont(dc, text), text, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // The largest font that fits the row; "Sun 27: COV v CHE" was cut off
+    // in FONT_SMALL on the Venu 2 and fenix 7S.
+    function fittingFont(dc as Graphics.Dc, text as Lang.String) as Graphics.FontType {
+        var room = dc.getWidth() * 0.97;
+        if (dc.getTextWidthInPixels(text, Graphics.FONT_SMALL) <= room) {
+            return Graphics.FONT_SMALL;
+        }
+        if (dc.getTextWidthInPixels(text, Graphics.FONT_TINY) <= room) {
+            return Graphics.FONT_TINY;
+        }
+        return Graphics.FONT_XTINY;
     }
 
     // Soonest upcoming fixture saved by the full view ("myTeamsFixtures").
