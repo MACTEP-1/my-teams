@@ -55,7 +55,9 @@ class MyTeamsGlanceView extends WatchUi.GlanceView {
     // The largest font that fits the row; "Sun 27: COV v CHE" was cut off
     // in FONT_SMALL on the Venu 2 and fenix 7S.
     function fittingFont(dc as Graphics.Dc, text as Lang.String) as Graphics.FontType {
-        var room = dc.getWidth() * 0.97;
+        // The round screen hides the end of the row: the Venu 2 showed about
+        // 260 px but accepted a 268 px text at 97% of getWidth().
+        var room = dc.getWidth() * 0.88;
         if (dc.getTextWidthInPixels(text, Graphics.FONT_SMALL) <= room) {
             return Graphics.FONT_SMALL;
         }
